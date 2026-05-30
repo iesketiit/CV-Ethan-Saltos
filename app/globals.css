@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+/* 
+  Global theme transition:
+  Using :where() ensures zero specificity, so any custom hover animations or element-specific transition classes
+  in Tailwind will seamlessly override these defaults without any side effects.
+*/
+:where(html),
+:where(body),
+:where(#main-scroller),
+:where(#main-scroller *) {
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 500ms;
+}
