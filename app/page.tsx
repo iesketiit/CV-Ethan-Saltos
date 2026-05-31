@@ -768,7 +768,7 @@ const InteractiveCreativeLab = ({ lang, isDark }: { lang: "es" | "en" | "jp"; is
     }
   };
 
-  const imageSrc = uploadedImage || "https://images.unsplash.com/photo-1540959733332-eab4deceeaf7?auto=format&fit=crop&w=800&q=80";
+  const imageSrc = uploadedImage || "https://images.unsplash.com/photo-1524413840807-0c3cb6fa808d?auto=format&fit=crop&w=800&q=80";
 
   return (
     <div className="grid grid-cols-1 xl:grid-cols-2 gap-8 mt-12 mb-8">
@@ -919,7 +919,7 @@ const InteractiveCreativeLab = ({ lang, isDark }: { lang: "es" | "en" | "jp"; is
         </div>
 
         {/* CSS Controls */}
-        <div className="grid grid-cols-2 gap-4 mt-4 text-xs font-mono">
+        <div className="grid grid-cols-2 gap-x-3 gap-y-2 mt-4 text-xs font-mono">
           <div>
             <label className="text-slate-400 flex items-center justify-between text-[10px] mb-1">
               <span>{curr.hue}</span>
@@ -1463,7 +1463,66 @@ export default function Page() {
       image: "https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?auto=format&fit=crop&w=800&q=80",
       year: "2024",
     },
-  ];
+    {
+      id: 5,
+      titleEs: "Motion Graphics LATAM",
+      titleEn: "LATAM Motion Graphics Reels",
+      titleJp: "LATAM モーショングラフィックス",
+      tools: "After Effects, Premiere Pro",
+      categoryEs: "Motion & Video Editing",
+      categoryEn: "Motion & Video Editing",
+      categoryJp: "モーション＆ビデオ編集",
+      descEs: "Piezas de motion graphics para campañas digitales en Latinoamérica. Animaciones vectoriales, intros corporativos y reels de marca para plataformas sociales.",
+      descEn: "Motion graphics pieces for digital campaigns across Latin America. Vector animations, corporate intros and brand reels designed for social media platforms.",
+      descJp: "ラテンアメリカのデジタルキャンペーン向けモーショングラフィックス制作。ベクターアニメーション、コーポレートイントロ、SNS向けブランドリール。",
+      image: "https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=800&q=80",
+      year: "2023",
+    },
+    {
+      id: 6,
+      titleEs: "Tipografía & Lettering Editorial",
+      titleEn: "Editorial Typography & Lettering",
+      titleJp: "エディトリアル・タイポグラフィ",
+      tools: "Illustrator, Glyphs",
+      categoryEs: "Tipografía & Lettering",
+      categoryEn: "Typography & Lettering",
+      categoryJp: "タイポグラフィ＆レタリング",
+      descEs: "Diseño tipográfico editorial de alto nivel para publicaciones impresas y digitales. Lettering personalizado, sistemas de fuentes y jerarquías visuales premium.",
+      descEn: "High-end editorial typography for print and digital publications. Custom lettering systems, type hierarchies, and bespoke font pairing for premium brand voices.",
+      descJp: "印刷・デジタル出版向けのハイエンド・エディトリアルタイポグラフィ。カスタムレタリング、書体システム、プレミアムブランド向けフォントペアリング設計。",
+      image: "https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=800&q=80",
+      year: "2024",
+    },
+    {
+      id: 7,
+      titleEs: "Ilustración Digital & Concept Art",
+      titleEn: "Digital Illustration & Concept Art",
+      titleJp: "デジタルイラスト＆コンセプトアート",
+      tools: "Procreate, Photoshop",
+      categoryEs: "Ilustración & Arte Digital",
+      categoryEn: "Illustration & Digital Art",
+      categoryJp: "イラスト＆デジタルアート",
+      descEs: "Ilustraciones digitales originales con enfoque en concept art para marcas y campañas creativas. Personajes, escenarios y composiciones visuales de alto detalle.",
+      descEn: "Original digital illustrations focused on concept art for brands and creative campaigns. Characters, environments and high-detail visual compositions.",
+      descJp: "ブランドやクリエイティブキャンペーン向けのオリジナルデジタルイラスト。キャラクター、環境、高精細ビジュアルコンポジションのコンセプトアート制作。",
+      image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=800&q=80",
+      year: "2025",
+    },
+    {
+      id: 8,
+      titleEs: "Social Media Visual Kit",
+      titleEn: "Social Media Visual Kits",
+      titleJp: "ソーシャルメディア・ビジュアルキット",
+      tools: "Figma, Photoshop, Canva Pro",
+      categoryEs: "Redes Sociales & Contenido",
+      categoryEn: "Social Media & Content",
+      categoryJp: "SNS＆コンテンツデザイン",
+      descEs: "Sistemas visuales completos para redes sociales: paletas de color, plantillas de posts, stories, covers y elementos gráficos consistentes para marcas digitales.",
+      descEn: "Complete visual systems for social networks: color palettes, post templates, stories, covers, and consistent graphic elements for digital brand identities.",
+      descJp: "SNS向け完全ビジュアルシステム：カラーパレット、投稿テンプレート、ストーリーズ、カバー、デジタルブランドアイデンティティ向けグラフィック素材。",
+      image: "https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?auto=format&fit=crop&w=800&q=80",
+      year: "2025",
+    },
 
   const skillBadges = [
     "HTML5 / CSS3",
@@ -2552,7 +2611,7 @@ export default function Page() {
                 </div>
 
                 {/* Bento Interactivo Grid */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
                   {graphicDesigns.map((design, idx) => (
                     <motion.div
                       key={design.id}
