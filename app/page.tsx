@@ -768,7 +768,7 @@ const InteractiveCreativeLab = ({ lang, isDark }: { lang: "es" | "en" | "jp"; is
     }
   };
 
-  const imageSrc = uploadedImage || "https://images.unsplash.com/photo-1524413840807-0c3cb6fa808d?auto=format&fit=crop&w=800&q=80";
+  const imageSrc = uploadedImage || "/Filtro.PNG";
 
   return (
     <div className="grid grid-cols-1 xl:grid-cols-2 gap-8 mt-12 mb-8">
@@ -1109,8 +1109,11 @@ export default function Page() {
     setPdfGenerating(true);
     setTimeout(() => {
       setPdfGenerating(false);
-      window.print();
-    }, 1200);
+      const link = document.createElement("a");
+      link.href = "/CV Descarga.pdf";
+      link.download = "CV-Ethan-Saltos.pdf";
+      link.click();
+    }, 800);
   };
 
   const [isIntroActive, setIsIntroActive] = useState(true);
@@ -1415,11 +1418,7 @@ export default function Page() {
       descEs: "Filtros interactivos de realidad aumentada diseñados para la captación masiva de usuarios jóvenes en LATAM. Lograron más de 12 millones de interacciones orgánicas.",
       descEn: "Branded interactive AR lenses engineered for massive viral adoption among young demographic profiles, driving more than 12M organic impressions.",
       descJp: "中南米の若年層向けにバイラル拡散を狙って企画・開発されたAR(拡張現実)フィルター。計1200万回以上のオーガニックインタラクションを記録。",
-      image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80",
-      year: "2022",
-    },
-    {
-      id: 2,
+      image: "/Snapchat.PNG",
       titleEs: "Campaña de Educación UNICEF",
       titleEn: "UNICEF Outreach Campaigns",
       titleJp: "UNICEF 教育啓発キャンペーン",
@@ -1430,7 +1429,7 @@ export default function Page() {
       descEs: "Gigas de recursos visuales y posters educativos de alto impacto para la concienciación e inclusión de niños necesitados en regiones desfavorecidas.",
       descEn: "Designed impactful vector illustrations and social infographics aimed at humanitarian support, educational transparency, and child welfare.",
       descJp: "経済的に恵まれない地域の子供たちに向けた教育啓発・ソーシャルインクルージョンポスター。高インパクトなベクター素材とインフォグラフィックを設計。",
-      image: "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=800&q=80",
+      image: "/Unicef.PNG",
       year: "2023",
     },
     {
@@ -1445,7 +1444,7 @@ export default function Page() {
       descEs: "Colección de carteles publicitarios locales de gran formato que combinan fotografía urbana de Tokio con cuadrículas de diseño minimalista de herencia suiza.",
       descEn: "Large-scale urban billboards fusing modern Tokyo street photography grids with absolute Swiss minimalist graphic layouts to target local shoppers.",
       descJp: "東京のストリートスナップとスイス・スタイル(グリッドシステム)のミニマリズム印刷レイアウトを融和させた、大規模な屋内・街頭広告ポスター広告。",
-      image: "https://images.unsplash.com/photo-1503803548695-c2a7b4a5b875?auto=format&fit=crop&w=800&q=80",
+      image: "/Tokyo.PNG",
       year: "2025",
     },
     {
@@ -1460,7 +1459,7 @@ export default function Page() {
       descEs: "Rediseño completo de la identidad corporativa y embalaje premium para productos agrícolas ecológicos, enfocados en un mercado gourmet exigente.",
       descEn: "Complete corporate identity redesign including gourmet logo marks, eco-friendly container typography packaging, and online brand guidelines.",
       descJp: "エコフレンドリーな農産物を取り扱うこだわり農園のコーポレートアイデンティティ設計。ロゴ刻印、オーガニック梱包資材等のプレミアムリブランディング。",
-      image: "https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?auto=format&fit=crop&w=800&q=80",
+      image: "/Hacienda.PNG",
       year: "2024",
     },
     {
@@ -2383,6 +2382,18 @@ export default function Page() {
                           : "bg-white/75 border-slate-200 hover:border-indigo-500/30"
                       }`}
                     >
+                      {/* Iframe live preview */}
+                      <div className="absolute inset-0 z-0 rounded-2xl overflow-hidden pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                        <iframe
+                          src={item.url}
+                          title={item.title}
+                          className="w-full h-full border-0 scale-[0.6] origin-top-left"
+                          style={{ width: "167%", height: "167%" }}
+                          loading="lazy"
+                          sandbox="allow-scripts allow-same-origin"
+                        />
+                        <div className={`absolute inset-0 bg-gradient-to-t ${isDark ? "from-slate-950 via-slate-950/60 to-slate-950/10" : "from-white via-white/60 to-white/10"}`} />
+                      </div>
                       <div className="space-y-3">
                         <div className="flex items-center justify-between">
                           <span className="text-[10px] font-mono text-indigo-400 bg-indigo-950/30 border border-indigo-950/20 px-2 py-0.5 rounded">
@@ -2550,7 +2561,18 @@ export default function Page() {
                         </div>
                       </div>
 
-                      <div className="flex items-center shrink-0">
+                      <div className="flex items-center shrink-0 gap-3">
+                        {/* Mini site live preview */}
+                        <div className="hidden md:block w-32 h-20 rounded-lg overflow-hidden border border-slate-800 shrink-0 relative bg-slate-950">
+                          <iframe
+                            src={item.url}
+                            title={item.title}
+                            className="border-0 pointer-events-none"
+                            style={{ width: "400%", height: "400%", transform: "scale(0.25)", transformOrigin: "top left" }}
+                            loading="lazy"
+                            sandbox="allow-scripts allow-same-origin"
+                          />
+                        </div>
                         <a
                           href={item.url}
                           target="_blank"
