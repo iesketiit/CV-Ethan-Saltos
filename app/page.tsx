@@ -1522,6 +1522,7 @@ export default function Page() {
       image: "https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?auto=format&fit=crop&w=800&q=80",
       year: "2025",
     },
+  ];
 
   const skillBadges = [
     "HTML5 / CSS3",
