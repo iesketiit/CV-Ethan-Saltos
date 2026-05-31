@@ -773,7 +773,7 @@ const InteractiveCreativeLab = ({ lang, isDark }: { lang: "es" | "en" | "jp"; is
   return (
     <div className="grid grid-cols-1 xl:grid-cols-2 gap-8 mt-12 mb-8">
       {/* CARD 1: Filters AR Comparative Playground */}
-      <div className={`p-6 rounded-3xl border flex flex-col justify-between text-left overflow-hidden ${
+      <div className={`p-6 pb-8 rounded-3xl border flex flex-col justify-between text-left overflow-hidden ${
         isDark ? "bg-slate-900/40 border-slate-850" : "bg-slate-50 border-slate-150"
       }`}>
         <div className="space-y-4">
